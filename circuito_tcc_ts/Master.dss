@@ -1,0 +1,126 @@
+Clear
+Redirect  Barramento.dss
+Redirect  Cabos.dss
+Redirect  CurvaCargaBT.dss
+Redirect  TrafoMTBT.dss
+Redirect  SegmentosBT.dss
+!Redirect  CargaBT.dss
+Redirect Cargas_IP_Zip.dss
+!Redirect  Cargas_BTz_ZiP.dss
+Redirect  New_Zip_Component.dss
+!Redirect  CargaIP.dss
+Redirect  PVSystemBT.dss
+MakeBusList
+
+BusCoords Buscoords.csv
+
+!Monitores para o primário do transformador
+New Monitor.MTv element =  Transformer.56_13666055_UB terminal = 1 mode = 0 
+New Monitor.MTp element =  Transformer.56_13666055_UB terminal = 1 mode = 1 ppolar =no
+
+!Monitores para o secundário do transformador
+New Monitor.BTv element =  Transformer.56_13666055_UB terminal = 2 mode = 0
+New Monitor.BTp element =  Transformer.56_13666055_UB terminal = 2 mode = 1 ppolar =no
+
+!Monitor no PVSystem - Próximo passo.
+New Monitor.PV590278_p element = Load.BT_56_590278_M2UB terminal = 1 mode = 1 ppolar =no
+!New Monitor.PV590278_2p element = PVSystem.PV_590278 terminal = 1 mode = 1 ppolar =no
+
+
+New Monitor.Subs_v element = Line.MT terminal = 2 mode = 0
+!New Monitor.Subs_p element = Line.MT terminal = 1 mode = 1 ppolar =no
+
+!Monitorando sobretensão ocasionada pelo PVSystem nas Cargas BT.
+New Monitor.CG1 element =  Line.56_2648_RLUB terminal = 2 mode = 0
+
+New Monitor.CG2 element = Line.56_2813_BTUB  terminal = 2 mode = 0
+
+New Monitor.CG3 element = Line.56_1596_RLUB terminal = 2 mode = 0
+
+New Monitor.CG4 element = Line.56_5179_RLUB terminal = 2 mode = 0
+
+New Monitor.CG5 element =Line.56_4054_RLUB terminal = 2 mode = 0
+
+New Monitor.CG6 element = Line.56_4166_RLUB terminal = 2 mode = 0
+
+New Monitor.CG7 element = Line.56_1726_RLUB terminal = 2 mode = 0
+
+New Monitor.CG8 element = Line.56_2404_RLUB terminal = 2 mode = 0
+
+New Monitor.CG9 element = Line.56_1620_BTUB terminal = 2 mode = 0
+
+New Monitor.CG10 element = Line.56_3062_RLUB terminal = 2 mode = 0
+
+!Cargas sem pv conectado(GERAL) - Cargas comentadas são cargas já monitoras com a presença de Pv.
+
+!New Monitor.CG11 element =  Line.56_3062_RLUB terminal = 2 mode = 0
+
+New Monitor.CG12 element =  Line.56_2895_RLUB terminal = 2 mode = 0
+
+!New Monitor.CG13 element =  Line.56_1620_BTUB terminal = 2 mode = 0
+
+New Monitor.CG14 element =  Line.56_1617_BTUB terminal = 2 mode = 0
+
+New Monitor.CG15 element =  Line.56_1772_RLUB terminal = 2 mode = 0
+
+New Monitor.CG16 element =  Line.56_2621_RLUB terminal = 2 mode = 0
+
+New Monitor.CG17 element =  Line.56_2692_RLUB terminal = 2 mode = 0
+
+New Monitor.CG18 element =  Line.56_2567_RLUB terminal = 2 mode = 0
+
+New Monitor.CG19 element =  Line.56_2635_RLUB terminal = 2 mode = 0
+
+!New Monitor.CG20 element =  Line.56_1620_BTUB terminal = 2 mode = 0 (Carga ligada a mesma linha de outra?)
+
+New Monitor.CG21 element =  Line.56_2698_RLUB terminal = 2 mode = 0
+
+New Monitor.CG22 element =  Line.56_2215_RLUB terminal = 2 mode = 0
+
+New Monitor.CG23 element =  Line.56_1827_RLUB terminal = 2 mode = 0
+
+!New Monitor.CG24 element =  Line.56_5179_RLUB terminal = 2 mode = 0
+
+New Monitor.CG26 element =  Line.56_2469_RLUB terminal = 2 mode = 0
+
+New Monitor.CG27 element =  Line.56_4050_RLUB terminal = 2 mode = 0
+
+!New Monitor.CG28 element =  Line.56_4054_RLUB terminal = 2 mode = 0
+
+New Monitor.CG29 element =  Line.56_2002_RLUB terminal = 2 mode = 0
+
+New Monitor.CG30 element =  Line.56_2648_RLUB terminal = 2 mode = 0
+
+!New Monitor.CG31 element =  Line.56_2404_RLUB  terminal = 2 mode = 0
+
+!New Monitor.CG32 element =  Line.56_4166_RLUB terminal = 2 mode = 0
+
+!New Monitor.CG33 element =  Line.56_1726_RLUB terminal = 2 mode = 0
+
+New Monitor.CG34 element =  Line.56_2742_RLUB terminal = 2 mode = 0
+
+!New Monitor.CG35 element =  Line.56_2813_BTUB terminal = 2 mode = 0
+
+New Monitor.CG36 element =  Line.56_2560_RLUB terminal = 2 mode = 0
+
+New Monitor.CG37 element =  Line.56_2111_RLUB terminal = 2 mode = 0
+
+New Monitor.CG38 element =  Line.56_1572_RLUB terminal = 2 mode = 0
+
+!New Monitor.CG39 element =  Line.56_1596_RLUB terminal = 2 mode = 0
+
+New Monitor.CG40 element =  Line.56_4791_RLUB terminal = 2 mode = 0
+
+!New Monitor.Pvs element =  PVSystem.PV_1 terminal = 1 mode = 1 ppolar =no
+
+
+Set voltagebases=[13.8 0.38 0.44 ]
+Calcvoltagebases
+
+New Energymeter.carga element=Line.MT terminal=1
+
+set mode=daily
+set tolerance=0.0001
+Set maxcontroliter=10
+!Solve
+
